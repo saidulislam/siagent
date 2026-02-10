@@ -1,0 +1,176 @@
+{
+  "name": "agentsi",
+  "displayName": "AgentSI",
+  "description": "AI agent framework for VS Code — Copilot, Claude, OpenAI, and custom LLM endpoints with persistent memory and tool execution",
+  "version": "0.0.1",
+  "publisher": "saidulislam",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/saidulislam/vs-agentsi"
+  },
+  "engines": {
+    "vscode": "^1.95.0"
+  },
+  "categories": [
+    "AI",
+    "Chat",
+    "Other"
+  ],
+  "keywords": [
+    "ai",
+    "agent",
+    "copilot",
+    "claude",
+    "openai",
+    "automation"
+  ],
+  "activationEvents": [],
+  "main": "./dist/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "agentsi.start",
+        "title": "AgentSI: Start Agent"
+      },
+      {
+        "command": "agentsi.stop",
+        "title": "AgentSI: Stop Agent"
+      },
+      {
+        "command": "agentsi.clearHistory",
+        "title": "AgentSI: Clear Conversation History"
+      },
+      {
+        "command": "agentsi.setApiKey",
+        "title": "AgentSI: Set API Key"
+      }
+    ],
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "agentsi",
+          "title": "AgentSI",
+          "icon": "media/icon.svg"
+        }
+      ]
+    },
+    "views": {
+      "agentsi": [
+        {
+          "type": "webview",
+          "id": "agentsi.chatView",
+          "name": "Chat"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "AgentSI",
+      "properties": {
+        "agentsi.provider": {
+          "type": "string",
+          "enum": [
+            "copilot",
+            "openai",
+            "claude",
+            "perplexity",
+            "gemini",
+            "custom"
+          ],
+          "default": "copilot",
+          "description": "LLM provider to use"
+        },
+        "agentsi.model": {
+          "type": "string",
+          "default": "",
+          "description": "Model name (leave empty for provider default)"
+        },
+        "agentsi.customEndpoint": {
+          "type": "string",
+          "default": "",
+          "description": "Custom OpenAI-compatible endpoint URL"
+        },
+        "agentsi.temperature": {
+          "type": "number",
+          "default": 0.7,
+          "minimum": 0,
+          "maximum": 2,
+          "description": "LLM temperature"
+        },
+        "agentsi.maxTokens": {
+          "type": "number",
+          "default": 4096,
+          "description": "Maximum tokens per response"
+        },
+        "agentsi.maxIterations": {
+          "type": "number",
+          "default": 25,
+          "description": "Maximum agent loop iterations per task"
+        },
+        "agentsi.timeout": {
+          "type": "number",
+          "default": 60,
+          "description": "LLM request timeout in seconds"
+        },
+        "agentsi.autoApprove": {
+          "type": "string",
+          "enum": [
+            "none",
+            "reads",
+            "all"
+          ],
+          "default": "reads",
+          "description": "Auto-approve tool executions (none = always ask, reads = auto-approve file reads, all = auto-approve everything)"
+        }
+      }
+    },
+    "keybindings": [
+      {
+        "command": "agentsi.start",
+        "key": "ctrl+shift+a",
+        "mac": "cmd+shift+a"
+      }
+    ]
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run build",
+    "build": "esbuild ./src/extension.ts --bundle --outfile=dist/extension.js --external:vscode --format=cjs --platform=node --sourcemap",
+    "watch": "npm run build -- --watch",
+    "lint": "eslint src/ --ext .ts",
+    "format": "prettier --write \"src/**/*.ts\"",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:coverage": "vitest run --coverage",
+    "test:integration": "node ./src/test/integration/runTest.js",
+    "package": "vsce package",
+    "prepare": "husky"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "@types/vscode": "^1.95.0",
+    "@typescript-eslint/eslint-plugin": "^8.0.0",
+    "@typescript-eslint/parser": "^8.0.0",
+    "@vscode/test-electron": "^2.4.0",
+    "@vscode/vsce": "^3.0.0",
+    "@vitest/coverage-v8": "^2.0.0",
+    "esbuild": "^0.24.0",
+    "eslint": "^9.0.0",
+    "husky": "^9.0.0",
+    "lint-staged": "^15.0.0",
+    "memfs": "^4.0.0",
+    "msw": "^2.0.0",
+    "prettier": "^3.0.0",
+    "typescript": "^5.6.0",
+    "vitest": "^2.0.0"
+  },
+  "dependencies": {
+    "ajv": "^8.17.0",
+    "marked": "^15.0.0"
+  },
+  "lint-staged": {
+    "*.ts": [
+      "eslint --fix",
+      "prettier --write"
+    ]
+  }
+}
